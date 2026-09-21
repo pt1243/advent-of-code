@@ -1,5 +1,3 @@
-from itertools import count
-
 import numpy as np
 
 with open("./2016/resources/20.txt") as f:
@@ -7,17 +5,16 @@ with open("./2016/resources/20.txt") as f:
 
 
 def part_1() -> None:
-    ranges = sorted(tuple(int(val) for val in line.split("-")) for line in lines)
-    for i in count():
-        if not any(lower <= i <= upper for lower, upper in ranges):
-            print(i)
-            break
+    arr = np.ones(2**32, dtype=np.int8)
+    ranges = (tuple(int(val) for val in line.split("-")) for line in lines)
+    for lower, upper in ranges:
+        arr[lower : upper + 1] = 0
+    print(arr.argmax())
 
 
 def part_2() -> None:
-    upper_limit = 4294967295
-    arr = np.ones(upper_limit + 1, dtype=bool)
-    ranges = sorted(tuple(int(val) for val in line.split("-")) for line in lines)
+    arr = np.ones(2**32, dtype=np.int8)
+    ranges = (tuple(int(val) for val in line.split("-")) for line in lines)
     for lower, upper in ranges:
-        arr[lower : upper + 1] = np.zeros_like(arr[lower : upper + 1])
-    print(np.sum(arr))
+        arr[lower : upper + 1] = 0
+    print(arr.sum())
