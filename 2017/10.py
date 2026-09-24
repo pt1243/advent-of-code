@@ -35,4 +35,4 @@ def part_2() -> None:
     block_xors: list[int] = []
     for block in batched(lst, 16):
         block_xors.append(reduce(xor, block))
-    print("".join(hex(b)[2:] for b in block_xors))
+    print("".join(f"{b:02x}" for b in block_xors))

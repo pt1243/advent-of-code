@@ -22,7 +22,7 @@ def knot_hash(text: str) -> str:
             skip_size += 1
 
     blocks: list[int] = [reduce(xor, block) for block in batched(lst, 16)]
-    return "".join(hex(b)[2:].zfill(2) for b in blocks)
+    return "".join(f"{b:02x}" for b in blocks)
 
 
 def part_1() -> None:
