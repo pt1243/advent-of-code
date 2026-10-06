@@ -15,7 +15,7 @@ def main():
     part = args.part
 
     start = perf_counter()
-    module = importlib.import_module(f"{year}.{str(day).zfill(2)}", package=".")
+    module = importlib.import_module(f"{year}.{day:02}", package=".")
     function = getattr(module, f"part_{part}")
     try:
         function()
