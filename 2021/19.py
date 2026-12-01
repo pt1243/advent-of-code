@@ -24,13 +24,13 @@ class Vec(NamedTuple):
         return abs(self.x - other.x) + abs(self.y - other.y) + abs(self.z - other.z)
 
     # overriding these tuple methods is technically unsafe, but it's worth it for the tuple performance over dataclasses
-    def __add__(self, value: Vec) -> Vec:  # ty: ignore[invalid-method-override]
+    def __add__(self, value: Vec) -> Vec:  # ty: ignore[incompatible-method-override]
         return Vec(self.x + value.x, self.y + value.y, self.z + value.z)
 
     def __sub__(self, other: Vec) -> Vec:
         return Vec(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __mul__(self, value: int) -> Vec:  # ty: ignore[invalid-method-override]
+    def __mul__(self, value: int) -> Vec:  # ty: ignore[incompatible-method-override]
         return Vec(self.x * value, self.y * value, self.z * value)
 
 

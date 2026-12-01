@@ -46,7 +46,7 @@ def calculate_cost(starting_rows: Iterable[Iterable[str]]) -> int:
             )
 
         # this is safe but ty/mypy don't understand that we are comparing compatible types here
-        def __lt__(self, value: State) -> bool:  # ty: ignore[invalid-method-override]
+        def __lt__(self, value: State) -> bool:  # ty: ignore[incompatible-method-override]
             return self[:4] < value[:4]  # ty: ignore[unsupported-operator]
 
     distances_and_paths = (

@@ -1,11 +1,10 @@
 import json
 from collections.abc import Iterable, Mapping
-from typing import Union
 
 with open("./2015/resources/12.txt") as f:
     data = json.load(f)
 
-IterableToSum = list[Union[int, str, "IterableToSum"]] | Mapping[str | int, Union[int, str, "IterableToSum"]]
+type IterableToSum = list[int | str | IterableToSum] | Mapping[int | str, int | str | IterableToSum]
 
 
 def sum_recursive(iterable: IterableToSum, ignore_red: bool = False) -> int:
@@ -22,13 +21,13 @@ def sum_recursive(iterable: IterableToSum, ignore_red: bool = False) -> int:
             if isinstance(value, int):
                 total += value
             if isinstance(value, Iterable) and not isinstance(value, str):
-                total += sum_recursive(value, ignore_red=ignore_red)
+                total += sum_recursive(value, ignore_red=ignore_red)  # ty: ignore[invalid-argument-type]
         if ignore_red and red_found:
             return 0
     else:
         for element in iterable:
             if isinstance(element, Iterable) and not isinstance(element, str):
-                total += sum_recursive(element, ignore_red=ignore_red)
+                total += sum_recursive(element, ignore_red=ignore_red)  # ty: ignore[invalid-argument-type]
             elif isinstance(element, int):
                 total += element
     return total
