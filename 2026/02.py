@@ -19,13 +19,13 @@ def part_2() -> None:
     remaining_instruction_counts = Counter(program)
     dist = 0
     current = "r"
-    while remaining_instruction_counts.total():
+    while remaining_instruction_counts:
         travelled, waypoint = max(
             ((waypoints[waypoint] - waypoints[current] - 1) % 6 + 1, waypoint)
-            for waypoint, remaining in remaining_instruction_counts.items()
-            if remaining
+            for waypoint in remaining_instruction_counts
         )
         dist += travelled
-        remaining_instruction_counts[waypoint] -= 1
+        dist += 6 * (remaining_instruction_counts[waypoint] - 1)
+        del remaining_instruction_counts[waypoint]
         current = waypoint
     print(dist)
