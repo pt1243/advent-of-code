@@ -1,5 +1,5 @@
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 
 with open("./2015/resources/12.txt") as f:
     data = json.load(f)
@@ -20,16 +20,16 @@ def sum_recursive(iterable: IterableToSum, ignore_red: bool = False) -> int:
                 total += key
             if isinstance(value, int):
                 total += value
-            if isinstance(value, Iterable) and not isinstance(value, str):
-                total += sum_recursive(value, ignore_red=ignore_red)  # ty: ignore[invalid-argument-type]
+            elif not isinstance(value, str):
+                total += sum_recursive(value, ignore_red=ignore_red)
         if ignore_red and red_found:
             return 0
     else:
         for element in iterable:
-            if isinstance(element, Iterable) and not isinstance(element, str):
-                total += sum_recursive(element, ignore_red=ignore_red)  # ty: ignore[invalid-argument-type]
-            elif isinstance(element, int):
+            if isinstance(element, int):
                 total += element
+            elif not isinstance(element, str):
+                total += sum_recursive(element, ignore_red=ignore_red)
     return total
 
 
