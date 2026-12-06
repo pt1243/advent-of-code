@@ -47,10 +47,15 @@ def part_2() -> None:
     id_1_row, id_1_col = np.unravel_index((grid == 1).argmax(), grid.shape)
     id_2_row, id_2_col = np.unravel_index((grid == 2).argmax(), grid.shape)
 
+    # need -18, +29
+    if abs(id_2_row - id_1_row) == 29:
+        grid = np.rot90(grid)
+        id_1_row, id_1_col = np.unravel_index((grid == 1).argmax(), grid.shape)
+        id_2_row, id_2_col = np.unravel_index((grid == 2).argmax(), grid.shape)
     if id_2_row - id_1_row > 0:  # need -18
         grid = np.flipud(grid)
         id_1_row = grid.shape[0] - id_1_row - 1
-    if id_2_col - id_1_col < 0:  # need + 29
+    if id_2_col - id_1_col < 0:  # need +29
         grid = np.fliplr(grid)
         id_1_col = grid.shape[1] - id_1_col - 1
 
