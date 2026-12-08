@@ -2,7 +2,7 @@ from collections import defaultdict
 from collections.abc import Sequence
 from itertools import combinations
 from operator import and_, or_, xor
-from typing import ClassVar, cast
+from typing import ClassVar
 
 with open("./2024/resources/24.txt") as f:
     text = f.read().strip()
@@ -29,7 +29,7 @@ class Gate:
 
     def evaluate(self) -> int:
         if self.evaluation_result is None:
-            self.evaluation_result = cast(int, self.op(self.resolve(self.arg_1), self.resolve(self.arg_2)))
+            self.evaluation_result = self.op(self.resolve(self.arg_1), self.resolve(self.arg_2))
         return self.evaluation_result
 
     @classmethod

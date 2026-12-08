@@ -17,7 +17,7 @@ hooks = [{ id = "ruff-check", args = ["--fix"] }, { id = "ruff-format" }]
 
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "v1.1.0"
+rev = "v1.3.0"
 hooks = [{ id = "ty" }]
 
 [tool.ruff]
