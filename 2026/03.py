@@ -3,33 +3,29 @@ with open("./2026/resources/3.txt") as f:
 
 
 def part_1() -> None:
-    grid = [[char == "#" for char in line] for line in lines]
-    width, height = len(grid[0]), len(grid)
+    trees = [(row, col) for row, line in enumerate(lines) for col, char in enumerate(line) if char == "#"]
+    trees_set = set(trees)
     total = 0
-    for row, line in enumerate(grid):
-        for col, tree in enumerate(line):
-            if not tree:
-                continue
-            for side in range(1, min(height - row, width - col)):
-                if line[col + side] and grid[row + side][col] and grid[row + side][col + side]:
-                    total += 1
+    for i, (row, col) in enumerate(trees):
+        for other_row, other_col in trees[i + 1 :]:
+            if other_row > row:
+                break
+            side = other_col - col
+            if (row + side, col) in trees_set and (row + side, other_col) in trees_set:
+                total += 1
     print(total)
 
 
 def part_2() -> None:
-    grid = [[char == "#" for char in line] for line in lines]
-    width, height = len(grid[0]), len(grid)
+    trees = [(row, col) for row, line in enumerate(lines) for col, char in enumerate(line) if char == "#"]
+    trees_set = set(trees)
     total = 0
-    for row, line in enumerate(grid):
-        for col, tree in enumerate(line):
-            if not tree:
+    for i, (row, col) in enumerate(trees):
+        for other_row, other_col in trees[i + 1 :]:
+            dcol = other_col - col
+            if dcol <= 0:
                 continue
-            for drow in range(min(height - row, col + 1)):
-                for dcol in range(1, min(width - col, height - row - drow)):
-                    if (
-                        grid[row + drow][col + dcol]
-                        and grid[row + drow + dcol][col + dcol - drow]
-                        and grid[row + dcol][col - drow]
-                    ):
-                        total += 1
+            drow = other_row - row
+            if (row + drow + dcol, col + dcol - drow) in trees_set and (row + dcol, col - drow) in trees_set:
+                total += 1
     print(total)
